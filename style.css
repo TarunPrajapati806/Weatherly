@@ -1,10 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Edu+AU+VIC+WA+NT+Guides:wght@400..700&family=Martel+Sans:wght@200;300;400;600;700;800;900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
 
-:root{
-    
-}
-
 button{
     cursor: pointer;
 }
@@ -76,10 +72,10 @@ button{
 }
 .panel svg{    
     color: white;
-    width: 22px;
+    width: 20px;
 }
 .panel > .text{
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 400;
     color: white;
 }
@@ -98,7 +94,7 @@ button{
     gap: 5px;
 }
 .tagline > span{
-    font-size: 14px;    
+    font-size: 13px;    
     color: white;
     opacity: 50%;
 }
@@ -109,8 +105,14 @@ button{
     border-radius: 100px;
 }
 .logo-sidebar > svg{
-    width: 50%;
+    width: 45%;
     height: auto;
+}
+.rightSide{
+    width: -webkit-fill-available;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 nav{    
     width: -webkit-fill-available;
@@ -125,37 +127,41 @@ nav{
     border: 1px solid #1c2740;
     border-radius: 10px;
 }
-.search{
-    /* height: 40px; */
-    width: 32vw;    
-    padding: 0 15px;
+.search{    
+    width: 36vw;    
+    padding: 4px 2px 4px 17px;
     display: flex;
     align-items: center;  
     justify-content: space-between;  
 }
-.search input::placeholder{
-    font-size: 14px;
-    color: #91a2d1;
-}
+
 .search input{
     all: unset;
-    appearance: none;
+    appearance: none;    
     color: #91a2d1;
     font-size: 14px;
+    width: 100%
 }
 .search > svg{
+    cursor: pointer;
     color: #91a2d1;
-    width: 30px;
+    height: 30px;
+}
+.right-btn{
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding-right: 8px;
 }
 .location{    
-    padding: 10px;
+    padding: 8px 10px;
     display: flex;
     align-items: center;    
     cursor: pointer;
 }
 .location > .text{
     color: white;
-    font-size: 15px;
+    font-size: 14px;
 }
 .location > svg{
     width: 25px;
@@ -174,7 +180,7 @@ nav{
 }
 .temprature > span{
     color: white;
-    font-size: 15px;
+    font-size: 14.5px;
     z-index: 1;
 }
 .temprature > .swap{
@@ -185,4 +191,122 @@ nav{
     border-radius: 1000px;
     left: 2px;
     z-index: 0;
+}
+.theme{
+    background-color: white;
+    padding: 10px;
+    border-radius: 1000px;
+    align-items: center;
+    display: flex;
+    cursor: pointer;
+    transition: transform 0.5s ease;
+}
+.theme:hover{
+    transform: rotateY(180deg);
+}
+.theme > svg{    
+    color: #00071b;
+}
+.upper{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.image-weather{
+    width: -webkit-fill-available;
+    height: 45vh;
+    background-image: url(assets/images/weather.png);
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;      
+    gap: 5px;
+    padding: 15px;
+}
+.image-weather span{
+    color: white;
+}
+.location-name{
+    display: flex;
+    align-items: center;
+    gap: 8px;    
+}
+.location-name > .location-icon{
+    color: white;
+    height: 25px;
+    transform: rotateY(180deg);
+}
+.location-name > .star-icon{
+    height: 20px;
+    cursor: pointer;
+}
+.location-name > span{
+    font-size: 18px;
+    color: white;
+    font-weight: 600;
+}
+.date, .time{
+    display: flex;
+    align-items: center;        
+}
+.date{
+    gap: 10px;
+}
+.time{
+    gap: 7px;
+}
+.date > svg{
+    height: 15px;    
+    padding-left: 7px;
+}
+.time > svg{
+    height: 18px;
+    padding-left: 7px;
+}
+.date > span{
+    font-size: 12px;
+    opacity: 70%;
+}
+.time > span{
+    font-size: 14px;
+}
+.main-head{
+    margin-top: 15px;
+    display: flex;
+    gap: 20px;
+}
+.main-head > svg{
+    width: 100px;    
+}
+.text-sect{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.text-sect > h1{
+    font-size: 4rem;
+    color: white;
+    font-weight: 900;
+}
+.details{
+    display: flex;
+    flex-direction: column;    
+    gap: 3px;
+}
+.details > .feels{
+    background-color: black;
+    opacity: 50%;
+    padding: 5px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+
+
+.overview{
+    width: -webkit-fill-available;
+    border-radius: 20px;
+    height: 45vh;
+    background-color: #081530;
 }
