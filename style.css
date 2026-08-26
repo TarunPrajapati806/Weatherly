@@ -17,7 +17,7 @@ button{
     padding: 0;
     box-sizing: border-box;
     font-family: "Roboto", sans-serif;
-    letter-spacing: 1px;
+    letter-spacing: 1px;    
 }
 .logo{    
     padding-top: 10px;
@@ -273,6 +273,7 @@ nav{
 }
 .main-head{
     margin-top: 15px;
+    margin-left: 15px;
     display: flex;
     gap: 20px;
 }
@@ -295,18 +296,78 @@ nav{
     gap: 3px;
 }
 .details > .feels{
-    background-color: black;
-    opacity: 50%;
+    background-color: #0000002b;    
     padding: 5px;
     border-radius: 5px;
     font-size: 14px;
 }
-
-
-
 .overview{
     width: -webkit-fill-available;
-    border-radius: 20px;
     height: 45vh;
+    padding: 15px;
+    border-radius: 20px;    
     background-color: #081530;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: calc(39vh/2);
+    gap: 15px;
+}
+.overview span{
+    color: white;
+}
+.overview > div > svg{
+    height: 50px;
+    margin-bottom: 10px;
+}
+.overview .value{
+    font-size: 19px;
+    font-weight: 600;
+}
+.overview .title{
+    font-size: 14px;
+    font-weight: 400;
+}
+.overview > div{
+    width: 100%;
+    height: 100%;
+    background-color: #0f203e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border-radius: 10px;     
+    padding: 10px;   
+}
+#uv-icon{
+    height: 60px;    
+}
+#sun{
+    gap: 10px;
+}
+.sun svg{
+    height: 50px;
+    width: 50px;
+}
+.sun .text{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sun > div{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.seperation{
+    height: 2px;
+    background-color: white;
+    opacity: 30%;
+    width: 70%;
+    border-radius: 1000px;
+}
+.forecast{
+    background-color: #081530;
+    heighg
 }
