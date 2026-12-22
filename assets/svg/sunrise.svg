@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 740" width="740" height="740">
+                                <defs>
+                                    <clipPath id="circleClip">
+                                        <circle cx="370" cy="370" r="275" />
+                                    </clipPath>
+                                    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#FFC21A" />
+                                        <stop offset="42%" stop-color="#FFB515" />
+                                        <stop offset="100%" stop-color="#FF5A16" />
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="370" cy="370" r="275" fill="#FFB91A" />
+                                <g clip-path="url(#circleClip)">                                    
+                                    <rect x="90" y="95" width="560" height="300" fill="url(#sky)" />                                    
+                                    <rect x="90" y="280" width="560" height="30" fill="#FF9917" />
+                                    <rect x="90" y="310" width="560" height="42" fill="#FF7514" />
+                                    <rect x="90" y="352" width="560" height="37" fill="#FF5215" />                                    
+                                    <rect x="90" y="310" width="560" height="5" fill="#FF8A16" opacity=".65" />
+                                    <rect x="90" y="360" width="560" height="7" fill="#FF6716" opacity=".45" />                                    
+                                    <circle cx="378" cy="374" r="34" fill="#FFD027" />                                    
+                                    <path d="M85 449 L145 414 L195 412 L252 429 L316 414 L382 397 L445 382 L558 351 L650 372 L680 374 L680 510 L85 510 Z" fill="#FF2F1C" />                                    
+                                    <path d="M75 456 L148 411 L190 410 L237 424 L276 443 L320 458 L350 478 L350 530 L75 530 Z" fill="#D9232E" />
+                                    <path d="M85 495 L178 475 L252 458 L332 440 L407 464 L555 416 L660 446 L680 454 L680 650 L85 650 Z" fill="#172C39" />                                    
+                                    <path d="M75 555 L190 523 L285 487 L407 464 L528 507 L650 545 L680 558 L680 670 L75 670 Z" fill="#0D1C2D" />
+                                    
+                                    <path d="M85 496 L178 475 L252 458 L332 440 L407 464 L300 500 L195 536 L85 555 Z" fill="#102433" opacity=".7" />
+                                </g>                                
+                                <circle cx="370" cy="370" r="275" fill="none" stroke="none" />
+                            </svg>

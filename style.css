@@ -10,7 +10,7 @@ button{
     padding: 15px;
     background-color: #00071b;
     display: flex;
-    gap: 15px;    
+    gap: 10px;    
 }
 *{
     margin: 0;
@@ -104,19 +104,19 @@ button{
     background-color: #043183;
     border-radius: 100px;
 }
-.logo-sidebar > svg{
+.logo-sidebar > img{
     width: 45%;
     height: auto;
 }
 .rightSide{
-    width: -webkit-fill-available;
+    width: 83vw;
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 10px;
 }
 nav{    
-    width: -webkit-fill-available;
-    height: 50px;
+    width: 83vw;
+    height: 40px;
     padding: 15px 0;
     display: flex;
     align-items: center;
@@ -210,18 +210,18 @@ nav{
 .upper{
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 10px;
 }
 .image-weather{
-    width: -webkit-fill-available;
-    height: 45vh;
+    width: 80vw;
+    height: 31vh;
     background-image: url(assets/images/weather.png);
     background-size: cover;
     background-position: center;
     border-radius: 20px;
     display: flex;
     flex-direction: column;      
-    gap: 5px;
+    gap: 1px;
     padding: 15px;
 }
 .image-weather span{
@@ -271,13 +271,11 @@ nav{
 .time > span{
     font-size: 14px;
 }
-.main-head{
-    margin-top: 15px;
-    margin-left: 15px;
+.main-head{    
     display: flex;
     gap: 20px;
 }
-.main-head > svg{
+.main-head > img{
     width: 100px;    
 }
 .text-sect{
@@ -286,7 +284,7 @@ nav{
     align-items: flex-start;
 }
 .text-sect > h1{
-    font-size: 4rem;
+    font-size: 3.5rem;
     color: white;
     font-weight: 900;
 }
@@ -299,75 +297,302 @@ nav{
     background-color: #0000002b;    
     padding: 5px;
     border-radius: 5px;
-    font-size: 14px;
+    font-size: 13px;
 }
 .overview{
-    width: -webkit-fill-available;
-    height: 45vh;
-    padding: 15px;
+    width: 80vw;
+    height: 31vh;
+    padding: 10px;
     border-radius: 20px;    
     background-color: #081530;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: calc(39vh/2);
-    gap: 15px;
+    /* grid-auto-rows: calc(39vh/2); */
+    gap: 10px;
 }
 .overview span{
     color: white;
 }
 .overview > div > svg{
-    height: 50px;
-    margin-bottom: 10px;
+    height: 50px;    
 }
 .overview .value{
-    font-size: 19px;
+    font-size: 14px;
     font-weight: 600;
 }
 .overview .title{
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 400;
 }
 .overview > div{
     width: 100%;
-    height: 100%;
+    height: 85px;
     background-color: #0f203e;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 1px;
     border-radius: 10px;     
-    padding: 10px;   
+    padding: 6px;   
 }
 #uv-icon{
     height: 60px;    
 }
 #sun{
     gap: 10px;
+    flex-direction: row;
 }
-.sun svg{
-    height: 50px;
-    width: 50px;
+.sun .title{
+    font-size: 11px;
+    color: #91a2d1;
+}
+.sun .value{
+    font-size: 13px;
+}
+.sun img{
+    height: 40px;
+    width: 40px;
 }
 .sun .text{
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    align-items: center;
+    gap: 2px;
 }
-
-.sun > div{
+.sun > .seperation{
+    height: 100%;
+    width: 3px;
+    background-color: white;
+}
+#sun > div{
     display: flex;
     align-items: center;
+    flex-direction: column;
+    /* gap: 5px; */
+}
+.hourly-forecast{
+    display: flex;
+    flex-direction: column;    
+    padding: 10px;
+    border-radius: 20px;
+    background-color: #081530;
+    width: 83vw;
+    /* background-color: red; */
+    color: white;    
+    gap: 9px;
+}
+.heading-forecast{
+    display: flex;
+    align-items: center;   
+    gap: 10px; 
+}
+.heading-forecast > h5{
+    font-size: 15px;
+}
+.heading-forecast > svg{
+    width: 20px;
+}
+.hourly-forecast > .info{
+    display: flex;
+    align-items: center;
+    gap: 15px;    
+}
+.info > .arrow{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #0f203e;
+    border-radius: 100%;
+    padding : 7px;    
+}
+.info > .cards{
+    display: flex;    
+    gap: 10px;
+    width: 100vw;
+    /* overflow-x: scroll; */
+}
+.arrow > svg{
+    width: 15px;
+    cursor: pointer;
+}
+
+.info > .back > svg{
+    transform: rotate(180deg);
+}
+.cards > .card{
+    padding: 10px 15px;  
+    display: flex;
+    border-radius: 10px;  
+    flex-direction: column;  
+    gap: 5px;    
+    justify-content: center;
+    align-items: center;
+    background-color: #0f203e;
+}
+.card > .time{
+    font-size: 12px;
+    color: #96bafb;
+}
+.cards > .current{
+    filter: brightness(1.5);
+}
+.card > .temp{
+    font-size: 15px;
+    color: white;
+}
+.card > img{
+    width: 30px;
+}
+.lower-sec{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.lower-sec > div{
+    height: 31vh;
+}
+.weather-chart {
+    width: 40vw;
+    padding: 10px 15px;
+    background: #081530;
+    border-radius: 15px;
+    color: white;
+}
+.weather-chart .heading{
+    display: flex;
     gap: 5px;
 }
-.seperation{
-    height: 2px;
-    background-color: white;
-    opacity: 30%;
-    width: 70%;
-    border-radius: 1000px;
+.weather-chart .heading > h5{
+    font-size: 16px;
 }
-.forecast{
-    background-color: #081530;
-    heighg
+.weather-chart .heading > svg{
+    width: 20px;
+}
+.weather-chart .duration{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    /* background-color: red; */
+    border: 2px solid #0853dd;
+    border-radius: 50px;
+    
+}
+.weather-chart  .duration > span{
+    font-size: 12px;
+    border-radius: 50px;
+    cursor: pointer;
+    padding: 7px 15px;
+}
+.weather-chart > nav{
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+.duration .select{
+    border: 1px solid #114fc4;
+    background: linear-gradient(90deg, #0853dd, #043183);    
+}
+.chart {
+    position: relative;
+    height: 150px;
+    width: 100%;    
+}
+.aqi-card{
+    width: 30vw;
+    width: 31vw;
+    border-radius: 15px;    
+    background-color: #081530;    
+}
+.aqi-card > .nav > h5{
+    font-size: 15px;
+}
+.aqi-card > .nav > svg{
+    width: 20px;    
+}
+.aqi-card h3 {
+    font-size: 16px;
+    margin: 0 0 15px;
+}
+
+.aqi-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.aqi-gauge {
+    position: relative;
+    width: 42%;
+    height: 120px;
+    flex-shrink: 0;
+}
+
+.aqi-gauge canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.aqi-value {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.aqi-value h2 {
+    font-size: 27px;
+    margin: 0;
+}
+
+.aqi-value span {
+    font-size: 10px;
+    color: #b9c5d8;
+}
+
+.aqi-info {
+    flex: 1;
+}
+
+.aqi-info h4 {
+    color: #22df79;
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.aqi-info p {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #d0d9e8;
+    margin: 0 0 15px;
+}
+
+.pollutants {
+    display: flex;
+    gap: 15px;
+    border-top: 1px solid #354463;
+    padding-top: 10px;
+}
+
+.pollutants div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.pollutants span {
+    font-size: 10px;
+    color: #aab7cc;
+}
+
+.pollutants strong {
+    font-size: 11px;
+}
+.insights{
+    width: 30vw;
+    border-radius: 15px;  
+    background-image: url(assets/images/midnight.png); 
+    background-position: center;
+    background-size: contain;    
 }
