@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Cloud with wintry precipitation</title>
+  <!-- Cloud -->
+  <path fill="#D5D3D5" d="M30 127
+    C12 127 0 113 0 94
+    C0 75 14 60 33 58
+    C36 39 51 26 71 27
+    C81 27 91 31 98 39
+    C109 17 130 4 153 4
+    C181 4 203 21 210 46
+    C231 48 248 65 250 86
+    C253 108 238 126 216 127 Z"/>
+  <!-- Subtle right/lower cloud shade -->
+  <path fill="#BEBCC0" opacity=".45" d="M207 47
+    C222 56 234 72 234 89
+    C234 110 219 126 199 127
+    L216 127 C238 126 253 108 250 86
+    C248 65 231 48 210 46 Z"/>
+  <!-- Falling small icy pellets / rain -->
+  <g fill="#A8E6F0">
+    <ellipse cx="50" cy="148" rx="5.2" ry="6.2" transform="rotate(-35 50 148)"/>
+    <ellipse cx="95" cy="148" rx="4.2" ry="6.2" transform="rotate(15 95 148)"/>
+    <ellipse cx="111" cy="145" rx="4.1" ry="6.3" transform="rotate(15 111 145)"/>
+    <ellipse cx="126" cy="145" rx="4.1" ry="6.3" transform="rotate(15 126 145)"/>
+    <ellipse cx="143" cy="145" rx="4.1" ry="6.3" transform="rotate(15 143 145)"/>
+    <ellipse cx="159" cy="145" rx="4.1" ry="6.3" transform="rotate(15 159 145)"/>
+    <ellipse cx="175" cy="145" rx="4.1" ry="6.3" transform="rotate(15 175 145)"/>
+    <ellipse cx="35" cy="180" rx="4.3" ry="6.4" transform="rotate(25 35 180)"/>
+    <ellipse cx="54" cy="172" rx="4.1" ry="6.2" transform="rotate(20 54 172)"/>
+    <ellipse cx="78" cy="169" rx="4.1" ry="6.2" transform="rotate(18 78 169)"/>
+    <ellipse cx="101" cy="166" rx="4.1" ry="6.2" transform="rotate(18 101 166)"/>
+    <ellipse cx="120" cy="166" rx="4.1" ry="6.2" transform="rotate(18 120 166)"/>
+    <ellipse cx="150" cy="168" rx="4.1" ry="6.2" transform="rotate(18 150 168)"/>
+    <ellipse cx="172" cy="169" rx="4.1" ry="6.2" transform="rotate(18 172 169)"/>
+    <ellipse cx="194" cy="169" rx="4.1" ry="6.2" transform="rotate(18 194 169)"/>
+    <ellipse cx="29" cy="198" rx="4.1" ry="6.2" transform="rotate(18 29 198)"/>
+    <ellipse cx="48" cy="193" rx="4.1" ry="6.2" transform="rotate(18 48 193)"/>
+    <ellipse cx="67" cy="190" rx="4.1" ry="6.2" transform="rotate(18 67 190)"/>
+    <ellipse cx="91" cy="188" rx="4.1" ry="6.2" transform="rotate(18 91 188)"/>
+    <ellipse cx="111" cy="185" rx="4.1" ry="6.2" transform="rotate(18 111 185)"/>
+    <ellipse cx="132" cy="184" rx="4.1" ry="6.2" transform="rotate(18 132 184)"/>
+    <ellipse cx="153" cy="188" rx="4.1" ry="6.2" transform="rotate(18 153 188)"/>
+    <ellipse cx="177" cy="188" rx="4.1" ry="6.2" transform="rotate(18 177 188)"/>
+    <ellipse cx="196" cy="190" rx="4.1" ry="6.2" transform="rotate(18 196 190)"/>
+    <ellipse cx="24" cy="222" rx="4.1" ry="6.2" transform="rotate(18 24 222)"/>
+    <ellipse cx="44" cy="215" rx="4.1" ry="6.2" transform="rotate(18 44 215)"/>
+    <ellipse cx="64" cy="211" rx="4.1" ry="6.2" transform="rotate(18 64 211)"/>
+    <ellipse cx="99" cy="210" rx="4.1" ry="6.2" transform="rotate(18 99 210)"/>
+    <ellipse cx="119" cy="207" rx="4.1" ry="6.2" transform="rotate(18 119 207)"/>
+    <ellipse cx="140" cy="208" rx="4.1" ry="6.2" transform="rotate(18 140 208)"/>
+    <ellipse cx="160" cy="211" rx="4.1" ry="6.2" transform="rotate(18 160 211)"/>
+    <ellipse cx="184" cy="211" rx="4.1" ry="6.2" transform="rotate(18 184 211)"/>
+    <ellipse cx="51" cy="240" rx="4.1" ry="6.2" transform="rotate(18 51 240)"/>
+    <ellipse cx="67" cy="256" rx="4.1" ry="6.2" transform="rotate(18 67 256)"/>
+    <ellipse cx="86" cy="232" rx="4.1" ry="6.2" transform="rotate(18 86 232)"/>
+    <ellipse cx="105" cy="225" rx="4.1" ry="6.2" transform="rotate(18 105 225)"/>
+    <ellipse cx="126" cy="224" rx="4.1" ry="6.2" transform="rotate(18 126 224)"/>
+    <ellipse cx="146" cy="231" rx="4.1" ry="6.2" transform="rotate(18 146 231)"/>
+    <ellipse cx="167" cy="232" rx="4.1" ry="6.2" transform="rotate(18 167 232)"/>
+    <ellipse cx="187" cy="231" rx="4.1" ry="6.2" transform="rotate(18 187 231)"/>
+  </g>
+  <!-- Snow / ice crosses -->
+  <g fill="none" stroke="#A8E6F0" stroke-width="7" stroke-linecap="round">
+    <path d="M66 142 V181 M47 161.5 H85"/>
+    <path d="M137 156 L153 172 M153 156 L137 172"/>
+    <path d="M189 146 L209 166 M209 146 L189 166"/>
+    <path d="M18 235 L36 253 M36 235 L18 253"/>
+    <path d="M72 220 L90 238 M90 220 L72 238"/>
+    <path d="M186 219 V257 M167 238 H205"/>
+  </g>
+</svg>

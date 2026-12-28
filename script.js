@@ -3,7 +3,7 @@ const chart_data = {
     labels: ["6 AM", "9 AM", "12 PM", "3 PM", "6 PM", "9 PM"],
     datasets: [{
         label: "Temperature °C",
-        data: [18, 22, 29, 32, 27, 23],
+        data: [],
         borderColor: "#38bdf8",
         backgroundColor: "rgba(56, 189, 248, 0.15)",
         borderWidth: 1.5,
@@ -32,9 +32,10 @@ const config = {
                     borderDash: [4, 4]
                 },
                 ticks: {
+                    autoskip: true,                    
                     color: "white",
                     font: {
-                        size : 12
+                        size : 10
                     }
                 }
             },
@@ -42,7 +43,7 @@ const config = {
                 ticks: {
                     color: "white",
                     font: {
-                        size: 12
+                        size: 10
                     }
                 },
                 grid: {
@@ -54,16 +55,16 @@ const config = {
         }
     }
 };
-new Chart(canvas, config);
+const temperatureChart = new Chart(canvas, config);
 
 //aqi gauge chart
-const aqiValue = 5;
-new Chart(document.getElementById("aqiChart"), {
+let aqi = 0;
+const aqi_chart = new Chart(document.getElementById("aqiChart"), {
     type: "doughnut",
     data: {
         datasets: [{
-            data: [aqiValue, 50 - aqiValue],
-            backgroundColor: ["#19df79", "#263b54"],
+            data: [aqi, 500 - aqi],
+            backgroundColor: ["#FF7E00", "#263b54"],
             borderWidth: 0,
             borderRadius: 10,
             spacing: 2
@@ -91,11 +92,17 @@ const API_URL = "https://api.open-meteo.com/v1/forecast";
 let latitude = 28.3668;
 let longitude = 79.4317;
 
-async function getWeather(){
+let data;
+async function getWeather(tempUnit){
     try {
-        const url = `${API_URL}?latitude=${latitude}&longitude=${longitude}&daily=sunrise,sunset&hourly=uv_index,temperature_2m&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code,precipitation,surface_pressure,visibility&timezone=auto`
+        document.getElementById("loading").classList.remove("hidden");
+        let unitForTemp = "&deg;C";
+        if(tempUnit == "fahrenheit"){
+            unitForTemp = "&deg;F"
+        }
+        const url = `${API_URL}?latitude=${latitude}&longitude=${longitude}&daily=sunrise,sunset&hourly=weather_code,uv_index,temperature_2m,precipitation_probability,precipitation&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code,precipitation,surface_pressure,visibility&timezone=auto&temperature_unit=${tempUnit}&forecast_days=16`
         const response = await fetch(url);        
-        const data = await response.json();
+        data = await response.json();
         console.log(data);
         const current_time = data.current.time;
         const current_temp = data.current.temperature_2m;
@@ -159,8 +166,47 @@ async function getWeather(){
             97: "Heavy Thunderstorm",
             99: "Thunderstorm with Heavy Hail"
         }
-
-        document.getElementById("currentTemp").innerHTML = `${Math.round(current_temp)}&deg;C`;
+        const weatherIcons = {
+            0: "sun",
+            1: "sun",
+            2: "clouds",
+            3: "clouds",
+        
+            45: "fog",
+            48: "fog",
+        
+            51: "drizzle",
+            53: "drizzle",
+            55: "drizzle",
+        
+            56: "freezing_drizzle",
+            57: "freezing_drizzle",
+        
+            61: "rain",
+            63: "rain",
+            65: "rain",
+        
+            66: "freezing-rain",
+            67: "freezing-rain",
+        
+            71: "snow",
+            73: "snow",
+            75: "snow",
+            77: "snow_grains",
+        
+            80: "rain_showers",
+            81: "rain_showers",
+            82: "rain_showers",
+        
+            85: "snow_showers",
+            86: "snow_showers",
+        
+            95: "thunderstorm",
+            96: "thunderstorm_hail",
+            97: "thunderstorm",
+            99: "thunderstorm_hail"
+        };
+        document.getElementById("currentTemp").innerHTML = `${Math.round(current_temp)}${unitForTemp}`;
         document.getElementById("currentWindSpeed").innerHTML = `${current_wind_speed} Km/h`;
         document.getElementById("currentHumidity").innerHTML = `${current_humidity}%`
         document.getElementById("currentVisibility").innerHTML = `${current_visibility/1000} Km`
@@ -169,47 +215,156 @@ async function getWeather(){
         document.getElementById("sunrise").innerHTML = sunRise + " am";
         document.getElementById("sunset").innerHTML = `${hour_12}:${sunSet.slice(3, 5)} pm`;
         document.getElementById("currentDateYear").innerHTML = currentDateYear;
-        document.getElementById("feelsLikeTemp").innerHTML = `Feels Like ${data.current.apparent_temperature}&deg;C`
+        document.getElementById("feelsLikeTemp").innerHTML = `Feels Like ${Math.round(data.current.apparent_temperature)}${unitForTemp}`
         document.getElementById("weatherCondition").innerHTML = weatherCode[data.current.weather_code];
+        document.querySelector(".mainIcon").src = `assets/svg/${weatherIcons[data.current.weather_code]}.svg`;
+
+        const imageName = weatherCode[data.current.weather_code].replaceAll(" ", "");
+        document.querySelector(".image-weather").style.backgroundImage = `url(assets/images/${imageName}.png)`;
+
 
         const dates = data.hourly.time;
         const temperatures = data.hourly.temperature_2m;
-        for (let i = 0; i < 25; i++) {            
-            const temp = temperatures[i];
+
+        
+        let currentDateIndex = dates.indexOf(current_time.replace(/:\d{2}$/, ":00"));
+        const currentHour = new Date(current_time).toLocaleTimeString("en-US", {
+            hour: "numeric",
+            hour12: true
+        })
+
+        let labelsGraph = [];
+        let dataGraph = [];        
+        
+
+        const rain_probability = data.hourly.precipitation_probability;
+        const rain_precepitation = data.hourly.precipitation;
+
+        let max_probability = 0;
+        let index_max_probability = 0;
+        
+        document.getElementById("cards").innerHTML = "";
+        for (let i = 0; i < 24; i++) {            
+            const temp = Math.round(temperatures[i]);
             const hour = new Date(dates[i]).toLocaleTimeString("en-US", {
                 hour: "numeric",                
                 hour12: true
             });
-            
-            const currentHour = new Date(current_time).toLocaleTimeString("en-US", {
-                hour: "numeric",
-                hour12: true
-            })
 
             let card = `<div class="card">
             <span class="time">${hour.toLowerCase()}</span>
-            <img src="assets/svg/sun.svg" alt="sun">
-            <span class="temp">${Math.round(temp)}&deg;</span>
+            <img src="assets/svg/${weatherIcons[data.hourly.weather_code[i]]}.svg" alt="sun">
+            <span class="temp">${temp}${unitForTemp}</span>
             </div>`;
 
-            if(hour == currentHour){
+            if(hour == currentHour){                
                 card = `<div class="card current">
-                <span class="time">${hour.toLowerCase()}</span>
-                <img src="assets/svg/sun.svg" alt="sun">
-                <span class="temp">${Math.round(temp)}&deg;</span>
+                <span class="time">Now</span>
+                <img src="assets/svg/${weatherIcons[data.hourly.weather_code[i]]}.svg" alt="sun">
+                <span class="temp">${temp}${unitForTemp}</span>
                 </div>`;
-            }
-            
+            }            
             document.getElementById("cards").innerHTML += card;
+
+            const hourforGraph = new Date(dates[i+currentDateIndex]).toLocaleTimeString("en-US", {
+                hour: "numeric",
+                hour12: true
+            })            
+            const tempforGraph = Math.round(temperatures[i+currentDateIndex]);
+
+            labelsGraph.push(hourforGraph);
+            dataGraph.push(tempforGraph);   
+
+            //for rain max value
+            if(rain_probability[i+currentDateIndex] > max_probability){
+                max_probability = rain_probability[i+currentDateIndex];
+                index_max_probability = currentDateIndex+i;
+            }            
+        }    
+        
+        const preciTime = new Date(data.hourly.time[index_max_probability]).toLocaleTimeString("en-US", {
+            hour: 'numeric',
+            hour12: true
+        })
+        document.querySelector("#rainProbability").innerHTML = `${max_probability}%`;
+        document.querySelector("#rainPrecipitation").innerHTML = `${rain_precepitation[index_max_probability]} mm`;
+        document.querySelector("#preciTime").innerHTML = `at Next ${preciTime}`;
+
+
+        temperatureChart.data.labels = labelsGraph;
+        temperatureChart.data.datasets[0].data = dataGraph;
+        if(tempUnit != "celsius"){
+            temperatureChart.data.datasets[0].label = `Temperature °F`;
         }
+        temperatureChart.update();
         
+        document.querySelector(".current")?.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+            inline: "center"
+        })
+        EnableDisableArrow();
+
+        //fetchin the data for aqi
+        const url_AQI = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${latitude}&longitude=${longitude}&current=us_aqi,pm10,pm2_5&timezone=auto`;
+        const response_AQI = await fetch(url_AQI);
+        const AQI_Data = await response_AQI.json();
+        //setting the aqi gauge
+        aqi = AQI_Data.current.us_aqi;
+        console.log(AQI_Data);
+        document.querySelector("#aqiValue").innerHTML = aqi;
+        aqi_chart.data.datasets[0].data = [aqi, 500 - aqi];
         
+        let aqiColor, aqiStatus, aqiDescription;
+
+        if (aqi <= 50) {
+            aqiColor = "#00E400";
+            aqiStatus = "Good";
+            aqiDescription = "Air quality is satisfactory.";
+        } 
+        else if (aqi <= 100) {
+            aqiColor = "#FFFF00";
+            aqiStatus = "Moderate";
+            aqiDescription = "Air quality is acceptable.";
+        } 
+        else if (aqi <= 150) {
+            aqiColor = "#FF7E00";
+            aqiStatus = "Unhealthy for SG";
+            aqiDescription = "Sensitive groups may experience health effects.";
+        } 
+        else if (aqi <= 200) {
+            aqiColor = "#FF0000";
+            aqiStatus = "Unhealthy";
+            aqiDescription = "Everyone may experience Unhealth effects.";
+        } 
+        else if (aqi <= 300) {
+            aqiColor = "#8F3F97";
+            aqiStatus = "Very Unhealthy";
+            aqiDescription = "Health alert for everyone.";
+        } 
+        else {
+            aqiColor = "#7E0023";
+            aqiStatus = "Hazardous";
+            aqiDescription = "Serious health effects are possible.";
+        }
+
+        aqi_chart.data.datasets[0].backgroundColor = [aqiColor, "#263b54"];
+        document.documentElement.style.setProperty('--aqiColor', aqiColor);
+        document.querySelector("#aqiStatus").innerHTML = aqiStatus;
+        document.querySelector("#aqiDescription").innerHTML = aqiDescription;
+        document.querySelector("#pm2_5Value").innerHTML = `${Math.round(AQI_Data.current.pm2_5)} µg/m³`
+        document.querySelector("#pm10Value").innerHTML = `${Math.round(AQI_Data.current.pm10)} µg/m³`
+
+
+        aqi_chart.update();
+
+        document.getElementById("loading").classList.add("hidden");
 
     } catch(error){
         console.log(error.message);
     }
 }
-getWeather();
+getWeather("celsius");
 
 // changing clock time function
 function updateTime(){
@@ -249,12 +404,107 @@ async function getLocation(lat, long){
 }
 getLocation(latitude, longitude);
 
+//function for eanble or disable arrows
+function EnableDisableArrow(){    
+    if(containerForecastCards.scrollLeft === 0){
+        leftArrow.classList.add("disabledArrow");
+    }else{
+        leftArrow.classList.remove("disabledArrow");
+    }
+    
+    if(containerForecastCards.clientWidth + containerForecastCards.scrollLeft >= containerForecastCards.scrollWidth - 1){
+        rightArrow.classList.add("disabledArrow");
+    }else{
+        rightArrow.classList.remove("disabledArrow");
+    }
+}
+
 //scroll of hourly forecast cards
 const containerForecastCards = document.querySelector(".cards")
+const rightArrow = document.querySelector("#rightArrow");
+const leftArrow = document.querySelector("#leftArrow");
 
-document.querySelector("#rightArrow").addEventListener('click', ()=>{
+rightArrow.addEventListener('click', ()=>{
     containerForecastCards.scrollBy({
-        left: 200,
+        left: 250,
         behavior: "smooth"
+    })       
+})
+leftArrow.addEventListener('click', ()=>{
+    containerForecastCards.scrollBy({
+        left: -250,
+        behavior: "smooth"
+    })    
+})
+containerForecastCards.addEventListener('scroll', EnableDisableArrow);
+
+const activeBG = document.getElementById("swapTempUnit");
+let tempUnitForCheck = "C";
+
+document.getElementById("tempUnit").addEventListener('click', ()=>{    
+    if(tempUnitForCheck == "C"){        
+        tempUnitForCheck = "F";
+        getWeather("fahrenheit");
+        activeBG.style.transform = "translateX(90%)";
+    }else{        
+        tempUnitForCheck = "C";
+        getWeather("celsius");
+        activeBG.style.transform = "translateX(0)";
+    }  
+
+})
+
+//changin duration of temperature trend graph
+
+let dateOfDay =  [];
+let tempOfDay = [];
+
+function getDurationTemp(days, tempUnitForCheck){
+    dateOfDay = [];
+    tempOfDay = [];
+    let sum = 0;
+    for(let i = 0; i < 24*days; i++){        
+        sum += data.hourly.temperature_2m[i];
+        if((i+1) % 24 === 0){
+            const currentDay = new Date(data.hourly.time[i]).toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "short"
+            });
+            let currentTemp = Math.round(sum/24);
+            dateOfDay.push(currentDay);
+            tempOfDay.push(currentTemp);                        
+            sum = 0;
+        }
+    }
+    temperatureChart.data.labels = dateOfDay;
+    temperatureChart.data.datasets[0].data = tempOfDay;
+    if(tempUnitForCheck != "C"){
+        temperatureChart.data.datasets[0].label = `Temperature °F`;
+    }
+    temperatureChart.update();
+}
+
+const durationOptions = document.querySelectorAll(".duration > span");
+
+durationOptions.forEach(element => {
+    element.addEventListener('click', (e) =>{
+        const option = e.currentTarget.className;
+        const swap_bg = document.querySelector(".highlight");
+        if(option == "today"){            
+            swap_bg.style.transform = "translateX(0px)";
+
+            if(tempUnitForCheck == "C"){                        
+                getWeather("celsius");                
+            }else{                        
+                getWeather("fahrenheit");                
+            }  
+
+        }else if(option == "week"){            
+            swap_bg.style.transform = "translateX(63px)";
+            getDurationTemp(7);
+        }else{            
+            swap_bg.style.transform = "translateX(140px)";
+            getDurationTemp(15);
+        }
     })
 })

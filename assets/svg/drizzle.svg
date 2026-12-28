@@ -1,0 +1,56 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="10 9 140 154"
+     width="100%"
+     height="100%"
+     preserveAspectRatio="xMidYMid meet">
+
+  <defs>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffb52b"/>
+      <stop offset="1" stop-color="#f28a24"/>
+    </linearGradient>
+
+    <linearGradient id="sunlight" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#ffe98a"/>
+      <stop offset="1" stop-color="#ffd34d"/>
+    </linearGradient>
+
+    <linearGradient id="cloud" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#d8d8d8"/>
+    </linearGradient>
+
+    <linearGradient id="rain" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#48baff"/>
+      <stop offset="1" stop-color="#168fe0"/>
+    </linearGradient>
+  </defs>
+
+  <g fill="#f6a52b">
+    <rect x="38" y="10" width="7" height="17" rx="3.5" transform="rotate(-23 41.5 18.5)"/>
+    <rect x="70" y="10" width="7" height="17" rx="3.5" transform="rotate(24 73.5 18.5)"/>
+    <rect x="12" y="39" width="17" height="7" rx="3.5" transform="rotate(22 20.5 42.5)"/>
+    <rect x="11" y="72" width="17" height="7" rx="3.5" transform="rotate(-22 19.5 75.5)"/>
+    <rect x="85" y="36" width="17" height="7" rx="3.5" transform="rotate(-20 93.5 39.5)"/>
+  </g>
+
+  <circle cx="57" cy="59" r="29" fill="url(#sun)"/>
+  <circle cx="57" cy="59" r="22" fill="url(#sunlight)"/>
+
+  <path d="M48 113 C35 113 30 105 31 96 C32 87 40 81 51 80 C53 69 62 62 73 63 C79 51 92 46 105 49 C118 52 126 63 127 77 C139 80 147 89 148 101 C149 112 141 120 128 121 L52 121 C42 121 34 117 32 110"
+        fill="#858585"/>
+
+  <path d="M49 108 C39 108 35 102 36 95 C37 87 44 82 54 82 C55 72 63 66 73 67 C79 55 91 51 103 54 C115 57 122 68 123 81 C135 83 143 92 143 102 C143 111 136 116 125 116 L52 116 C43 116 38 112 38 106"
+        fill="url(#cloud)"/>
+
+  <path d="M42 99 C45 91 53 89 61 91 C64 80 72 75 83 77 C91 65 104 64 114 71 C121 76 124 84 124 91 C135 91 140 98 139 105 C137 111 131 113 122 113 L51 113 C44 113 40 109 42 99 Z"
+        fill="#dedede"/>
+
+  <g fill="url(#rain)">
+    <path d="M87 129 C89 125 91 124 93 127 C95 130 91 137 89 140 C87 143 83 141 83 138 C83 135 85 132 87 129 Z"/>
+    <path d="M99 143 C101 139 103 138 105 141 C107 144 103 151 101 154 C99 157 95 155 95 152 C95 149 97 146 99 143 Z"/>
+    <path d="M79 148 C81 144 83 143 85 146 C87 149 83 156 81 159 C79 162 75 160 75 157 C75 154 77 151 79 148 Z"/>
+  </g>
+
+</svg>

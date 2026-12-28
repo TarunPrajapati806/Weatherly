@@ -1,0 +1,12 @@
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Uploaded to: SVG Repo, www.svgrepo.com, Transformed by: SVG Repo Mixer Tools -->
+<svg xmlns="http://www.w3.org/2000/svg" class="icon" style="vertical-align: middle; fill: currentcolor; overflow: hidden; width: 200px; height: 200px; color: rgb(255, 255, 255);" version="1.1" viewBox="0 0 1024 1024" width="200px" height="200px" fill="#ffffff" stroke="#ffffff">
+<g id="SVGRepo_bgCarrier" stroke-width="0"/>
+<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="SVGRepo_iconCarrier">
+<path d="M256 564h540c90 0 164-74 164-164 0-84-64-154-148-164-26-92-112-156-208-156-116 0-214 80-234 188-30-26-68-40-110-40-108 0-196 88-196 196 0 78 84 140 192 140z" fill="#bed2f4"/>
+<path d="M256 708m-64 0a64 64 0 1 0 128 0 64 64 0 1 0-128 0Z" fill="#4b9ece"/>
+<path d="M512 868m-64 0a64 64 0 1 0 128 0 64 64 0 1 0-128 0Z" fill="#39AEBB"/>
+<path d="M768 708m-64 0a64 64 0 1 0 128 0 64 64 0 1 0-128 0Z" fill="#3675BD"/>
+</g>
+</svg>
