@@ -87,13 +87,23 @@ const aqi_chart = new Chart(document.getElementById("aqiChart"), {
     }
 });
 
+//error popup message
+function showPopUp(message){
+    document.querySelector(".error").classList.add("animate");    
+    document.querySelector(".error > div").innerHTML = `${message}. Try Refreshing The Page.`;
+    
+    document.querySelector(".error > button").addEventListener('click', ()=>{
+        document.querySelector(".error").classList.remove("animate");                
+    })
+}
+
 //start fetching data
 const API_URL = "https://api.open-meteo.com/v1/forecast";
-let latitude = 28.3668;
-let longitude = 79.4317;
+let Default_latitude = 28.3668;
+let Default_longitude = 79.4317;
 
 let data;
-async function getWeather(tempUnit){
+async function getWeather(tempUnit, latitude, longitude){
     try {
         document.getElementById("loading").classList.remove("hidden");
         let unitForTemp = "&deg;C";
@@ -358,24 +368,29 @@ async function getWeather(tempUnit){
 
         aqi_chart.update();
 
-        document.getElementById("loading").classList.add("hidden");
-
+        
+    document.getElementById("loading").classList.add("hidden");        
     } catch(error){
-        console.log(error.message);
+        showPopUp(error.message);
     }
 }
-getWeather("celsius");
+getWeather("celsius", Default_latitude, Default_longitude);
 
 // changing clock time function
 function updateTime(){
-    const date = new Date();    
-    const currentTime = date.toLocaleTimeString("en-US", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: true
-    })
-    document.getElementById("currentTime").innerHTML = currentTime;
+    try{
+
+        const date = new Date();    
+        const currentTime = date.toLocaleTimeString("en-US", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true
+        })
+        document.getElementById("currentTime").innerHTML = currentTime;
+    }catch(error){
+        showPopUp(error.message);
+    }
 }
 setInterval(updateTime, 1000);
 
@@ -399,10 +414,11 @@ async function getLocation(lat, long){
         document.getElementById("locationShow").innerHTML = `${city}, ${state}, ${country}`;
         document.getElementById("inputLocation").value = `${city}, ${state}, ${country}`;
     } catch (error){
+        showPopUp(error.message);
         console.log(error.message);
     }
 }
-getLocation(latitude, longitude);
+getLocation(Default_latitude, Default_longitude);
 
 //function for eanble or disable arrows
 function EnableDisableArrow(){    
@@ -444,11 +460,11 @@ let tempUnitForCheck = "C";
 document.getElementById("tempUnit").addEventListener('click', ()=>{    
     if(tempUnitForCheck == "C"){        
         tempUnitForCheck = "F";
-        getWeather("fahrenheit");
+        getWeather("fahrenheit", Default_latitude, Default_longitude);
         activeBG.style.transform = "translateX(90%)";
     }else{        
         tempUnitForCheck = "C";
-        getWeather("celsius");
+        getWeather("celsius", Default_latitude, Default_longitude);
         activeBG.style.transform = "translateX(0)";
     }  
 
@@ -460,28 +476,32 @@ let dateOfDay =  [];
 let tempOfDay = [];
 
 function getDurationTemp(days, tempUnitForCheck){
-    dateOfDay = [];
-    tempOfDay = [];
-    let sum = 0;
-    for(let i = 0; i < 24*days; i++){        
-        sum += data.hourly.temperature_2m[i];
-        if((i+1) % 24 === 0){
-            const currentDay = new Date(data.hourly.time[i]).toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "short"
-            });
-            let currentTemp = Math.round(sum/24);
-            dateOfDay.push(currentDay);
-            tempOfDay.push(currentTemp);                        
-            sum = 0;
+    try{
+        dateOfDay = [];
+        tempOfDay = [];
+        let sum = 0;
+        for(let i = 0; i < 24*days; i++){        
+            sum += data.hourly.temperature_2m[i];
+            if((i+1) % 24 === 0){
+                const currentDay = new Date(data.hourly.time[i]).toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "short"
+                });
+                let currentTemp = Math.round(sum/24);
+                dateOfDay.push(currentDay);
+                tempOfDay.push(currentTemp);                        
+                sum = 0;
+            }
         }
+        temperatureChart.data.labels = dateOfDay;
+        temperatureChart.data.datasets[0].data = tempOfDay;
+        if(tempUnitForCheck != "C"){
+            temperatureChart.data.datasets[0].label = `Temperature °F`;
+        }
+        temperatureChart.update();
+    }catch(error){
+        showPopUp(error.message);
     }
-    temperatureChart.data.labels = dateOfDay;
-    temperatureChart.data.datasets[0].data = tempOfDay;
-    if(tempUnitForCheck != "C"){
-        temperatureChart.data.datasets[0].label = `Temperature °F`;
-    }
-    temperatureChart.update();
 }
 
 const durationOptions = document.querySelectorAll(".duration > span");
@@ -494,9 +514,9 @@ durationOptions.forEach(element => {
             swap_bg.style.transform = "translateX(0px)";
 
             if(tempUnitForCheck == "C"){                        
-                getWeather("celsius");                
+                getWeather("celsius", Default_latitude, Default_longitude);                
             }else{                        
-                getWeather("fahrenheit");                
+                getWeather("fahrenheit", Default_latitude, Default_longitude);                
             }  
 
         }else if(option == "week"){            
@@ -507,4 +527,68 @@ durationOptions.forEach(element => {
             getDurationTemp(15);
         }
     })
+})
+//dropdown
+const inputBox = document.querySelector("#inputLocation");
+
+async function getPlaceDropdown(inputVal){
+    document.getElementById("searchLoader").classList.remove("hidden");
+
+    const api = `https://geocoding-api.open-meteo.com/v1/search?name=${inputVal}&count=10&language=en&format=json`;
+    try{
+        const response_geo = await fetch(api);        
+        const data_geo = await response_geo.json();        
+        const dropDown = document.querySelector("#dropdown");   
+        dropDown.innerHTML = "" ;
+        
+        if(!response_geo.ok || !data_geo.results){
+            dropDown.innerHTML += `<div class="result">
+            <span class="location" id="searchLocation">No locations found,&nbsp;</span>
+            <span class="country" id="searchCountry">Try Another Name...</span>
+            </div>`;
+        }else{
+            for(let i=0; i<10; i++){
+                // const name = data_geo.results[i].name;
+                const country = data_geo.results[i].country;
+                const data_lat = data_geo.results[i].latitude;
+                const data_long = data_geo.results[i].longitude;
+                
+                dropDown.innerHTML += `<div class="result" data-lat="${data_lat}" data-lon="${data_long}">
+                <span class="location" id="searchLocation">${name},&nbsp;</span>
+                <span class="country" id="searchCountry">${country}</span>
+                </div>`;            
+            }
+            document.querySelectorAll(".result").forEach((e)=>{
+                e.addEventListener('click', ()=>{                    
+                    Default_latitude = e.dataset.lat;
+                    Default_longitude = e.dataset.lon;
+                    
+                    getLocation(Default_latitude, Default_longitude);
+
+                    if(tempUnitForCheck == "C"){                        
+                        getWeather("celsius", Default_latitude, Default_longitude);                
+                    }else{                        
+                        getWeather("fahrenheit", Default_latitude, Default_longitude);                
+                    } 
+                })
+            })
+        }        
+        document.getElementById("searchLoader").classList.add("hidden");
+    }catch(error){        
+        showPopUp(error.message);
+    }
+}
+inputBox.addEventListener('input', ()=>{
+    const inputValue = inputBox.value;
+    getPlaceDropdown(inputValue);
+})
+const search_wrapper = document.getElementById("search-wrapper");
+
+document.addEventListener('click', (e)=>{
+    if(!search_wrapper.contains(e.target)){
+        document.querySelector("#dropdown").innerHTML = "";
+    }
+})
+document.querySelector("#clear").addEventListener('click', ()=>{
+    inputBox.value = "";
 })
