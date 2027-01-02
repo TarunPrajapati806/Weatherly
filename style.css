@@ -139,11 +139,12 @@ nav{
     position: absolute;
     top: 15px;
     z-index: 1000;
-    padding : 6px 10px;    
+    padding: 6px 0px;    
     /* box-shadow: 2px 2px 20px 0px #0e172e; */
 }
 .search{    
-    width: 40vw;        
+    width: calc(40vw - 20px);        
+    margin: auto;
     display: flex;
     align-items: center;  
     justify-content: space-between;      
@@ -200,8 +201,9 @@ nav{
     margin: auto;    
     display: flex;    
     align-items: center;    
-    padding: 6px 0;
+    padding: 6px 10px;
     cursor: pointer;
+    border-radius: 5px;
 }
 .result span{
     padding: 0;
@@ -214,9 +216,9 @@ nav{
     color: #91a2d1;
     font-size: 12px;            
 }
-.result:hover{
-    filter: brightness(1.5);
-    border-left: 1px solid red;
+.resultActive{
+    /* filter: brightness(1.5);     */
+    background-color: #00071b;
 }
 #lastLocation{
     padding: 6px 0px 0px 0px;

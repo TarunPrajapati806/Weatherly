@@ -368,9 +368,10 @@ async function getWeather(tempUnit, latitude, longitude){
 
         aqi_chart.update();
 
+        document.getElementById("loading").classList.add("hidden");        
         
-    document.getElementById("loading").classList.add("hidden");        
     } catch(error){
+        document.getElementById("loading").classList.add("hidden");        
         showPopUp(error.message);
     }
 }
@@ -470,7 +471,7 @@ document.getElementById("tempUnit").addEventListener('click', ()=>{
 
 })
 
-//changin duration of temperature trend graph
+//changing duration of temperature trend graph
 
 let dateOfDay =  [];
 let tempOfDay = [];
@@ -480,21 +481,36 @@ function getDurationTemp(days, tempUnitForCheck){
         dateOfDay = [];
         tempOfDay = [];
         let sum = 0;
-        for(let i = 0; i < 24*days; i++){        
-            sum += data.hourly.temperature_2m[i];
-            if((i+1) % 24 === 0){
-                const currentDay = new Date(data.hourly.time[i]).toLocaleDateString("en-GB", {
-                    day: "numeric",
-                    month: "short"
+
+        if(days != 1){
+            for(let i = 0; i < 24*days; i++){        
+                sum += data.hourly.temperature_2m[i];
+                if((i+1) % 24 === 0){
+                    const currentDay = new Date(data.hourly.time[i]).toLocaleDateString("en-GB", {
+                        day: "numeric",
+                        month: "short"
+                    });
+                    let currentTemp = Math.round(sum/24);
+                    dateOfDay.push(currentDay);
+                    tempOfDay.push(currentTemp);                        
+                    sum = 0;
+                }
+            }
+        }else{
+            for(let i=0; i<24; i++){                       
+                let currentDateIndex = data.hourly.time.indexOf(data.current.time.replace(/:\d{2}$/, ":00"));                         
+                const currentDay = new Date(data.hourly.time[i+currentDateIndex]).toLocaleTimeString("en-US", {
+                    hour: "numeric",
+                    hour12: true
                 });
-                let currentTemp = Math.round(sum/24);
+                const currentTemp = data.hourly.temperature_2m[i+currentDateIndex];
                 dateOfDay.push(currentDay);
                 tempOfDay.push(currentTemp);                        
-                sum = 0;
             }
         }
         temperatureChart.data.labels = dateOfDay;
         temperatureChart.data.datasets[0].data = tempOfDay;
+
         if(tempUnitForCheck != "C"){
             temperatureChart.data.datasets[0].label = `Temperature °F`;
         }
@@ -512,12 +528,13 @@ durationOptions.forEach(element => {
         const swap_bg = document.querySelector(".highlight");
         if(option == "today"){            
             swap_bg.style.transform = "translateX(0px)";
+            getDurationTemp(1);
 
-            if(tempUnitForCheck == "C"){                        
-                getWeather("celsius", Default_latitude, Default_longitude);                
-            }else{                        
-                getWeather("fahrenheit", Default_latitude, Default_longitude);                
-            }  
+            // if(tempUnitForCheck == "C"){                        
+            //     getWeather("celsius", Default_latitude, Default_longitude);                
+            // }else{                        
+            //     getWeather("fahrenheit", Default_latitude, Default_longitude);                
+            // }  
 
         }else if(option == "week"){            
             swap_bg.style.transform = "translateX(63px)";
@@ -532,50 +549,54 @@ durationOptions.forEach(element => {
 const inputBox = document.querySelector("#inputLocation");
 
 async function getPlaceDropdown(inputVal){
-    document.getElementById("searchLoader").classList.remove("hidden");
+    if(inputVal.length > 2){
+        document.getElementById("searchLoader").classList.remove("hidden");
 
-    const api = `https://geocoding-api.open-meteo.com/v1/search?name=${inputVal}&count=10&language=en&format=json`;
-    try{
-        const response_geo = await fetch(api);        
-        const data_geo = await response_geo.json();        
-        const dropDown = document.querySelector("#dropdown");   
-        dropDown.innerHTML = "" ;
-        
-        if(!response_geo.ok || !data_geo.results){
-            dropDown.innerHTML += `<div class="result">
-            <span class="location" id="searchLocation">No locations found,&nbsp;</span>
-            <span class="country" id="searchCountry">Try Another Name...</span>
-            </div>`;
-        }else{
-            for(let i=0; i<10; i++){
-                // const name = data_geo.results[i].name;
-                const country = data_geo.results[i].country;
-                const data_lat = data_geo.results[i].latitude;
-                const data_long = data_geo.results[i].longitude;
-                
-                dropDown.innerHTML += `<div class="result" data-lat="${data_lat}" data-lon="${data_long}">
-                <span class="location" id="searchLocation">${name},&nbsp;</span>
-                <span class="country" id="searchCountry">${country}</span>
-                </div>`;            
-            }
-            document.querySelectorAll(".result").forEach((e)=>{
-                e.addEventListener('click', ()=>{                    
-                    Default_latitude = e.dataset.lat;
-                    Default_longitude = e.dataset.lon;
+        const api = `https://geocoding-api.open-meteo.com/v1/search?name=${inputVal}&count=10&language=en&format=json`;
+        try{
+            const response_geo = await fetch(api);        
+            const data_geo = await response_geo.json();        
+            const dropDown = document.querySelector("#dropdown");   
+            dropDown.innerHTML = "" ;
+            
+            if(!response_geo.ok || !Array.isArray(data_geo.results) || data_geo.results.length === 0){
+                dropDown.innerHTML += `<div class="result">
+                <span class="location" id="searchLocation">No locations found,&nbsp;</span>
+                <span class="country" id="searchCountry">Try Another Name...</span>
+                </div>`;
+                document.getElementById("searchLoader").classList.add("hidden");
+            }else{
+                for(let i=0; i<data_geo.results.length; i++){
+                    const name = data_geo.results[i].name;
+                    const country = data_geo.results[i].country;
+                    const data_lat = data_geo.results[i].latitude;
+                    const data_long = data_geo.results[i].longitude;
                     
-                    getLocation(Default_latitude, Default_longitude);
+                    dropDown.innerHTML += `<div class="result" data-lat="${data_lat}" data-lon="${data_long}">
+                    <span class="location" id="searchLocation">${name},&nbsp;</span>
+                    <span class="country" id="searchCountry">${country}</span>
+                    </div>`;            
+                }
+                document.querySelectorAll(".result").forEach((e)=>{
+                    e.addEventListener('click', ()=>{                    
+                        Default_latitude = e.dataset.lat;
+                        Default_longitude = e.dataset.lon;
+                        
+                        getLocation(Default_latitude, Default_longitude);
 
-                    if(tempUnitForCheck == "C"){                        
-                        getWeather("celsius", Default_latitude, Default_longitude);                
-                    }else{                        
-                        getWeather("fahrenheit", Default_latitude, Default_longitude);                
-                    } 
+                        if(tempUnitForCheck == "C"){                        
+                            getWeather("celsius", Default_latitude, Default_longitude);                
+                        }else{                        
+                            getWeather("fahrenheit", Default_latitude, Default_longitude);                
+                        } 
+                        document.querySelector("#dropdown").innerHTML = "";
+                    })
                 })
-            })
-        }        
-        document.getElementById("searchLoader").classList.add("hidden");
-    }catch(error){        
-        showPopUp(error.message);
+            }        
+            document.getElementById("searchLoader").classList.add("hidden");
+        }catch(error){        
+            showPopUp(error.message);
+        }
     }
 }
 inputBox.addEventListener('input', ()=>{
@@ -592,3 +613,59 @@ document.addEventListener('click', (e)=>{
 document.querySelector("#clear").addEventListener('click', ()=>{
     inputBox.value = "";
 })
+
+ // key functions in search bar
+ let activeIndex = -1;
+ 
+ inputBox.addEventListener('keydown', (event)=>{
+     const allResults = document.querySelectorAll(".result");
+    // console.log(event.key);
+
+    const key = event.key;
+    if(activeIndex >= 0 && activeIndex < allResults.length){
+        allResults[activeIndex].classList.remove("resultActive");
+    }
+
+    switch (key){
+        case "ArrowDown":
+            activeIndex = (activeIndex + 1) % allResults.length;
+            allResults[activeIndex].classList.add("resultActive");
+            break;
+        case "ArrowUp":
+            activeIndex = (activeIndex - 1 + allResults.length) % allResults.length;
+            allResults[activeIndex].classList.add("resultActive");
+            break;
+        case "Enter":
+            const currentResult = allResults[activeIndex];
+            Default_latitude = currentResult.dataset.lat;
+            Default_longitude = currentResult.dataset.lon;
+            
+            getLocation(Default_latitude, Default_longitude);
+
+            if(tempUnitForCheck == "C"){                        
+                getWeather("celsius", Default_latitude, Default_longitude);                
+            }else{                        
+                getWeather("fahrenheit", Default_latitude, Default_longitude);                
+            } 
+            document.querySelector("#dropdown").innerHTML = "";
+            activeIndex = -1;
+        case "Escape":
+            document.querySelector("#dropdown").innerHTML = "";
+            activeIndex = -1;
+    }
+ })
+
+ function success(pos) {
+    const crd = pos.coords;
+  
+    console.log("Your current position is:");
+    console.log(`Latitude: ${crd.latitude}`);
+    console.log(`Longitude: ${crd.longitude}`);
+    console.log(`More or less ${crd.accuracy} meters.`);
+  }
+  
+  function error(err) {
+    console.warn(`ERROR(${err.code}): ${err.message}`);
+  }
+
+ navigator.geolocation.getCurrentPosition(success, error);
